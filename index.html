@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>손영우 · Crexian — 게임 · 3D · 콘텐츠 포트폴리오</title>
-  <meta name="description" content="게임 개발, 3D·캐릭터, 콘텐츠 기획을 넘나드는 손영우(Crexian)의 포트폴리오.">
+  <title>손영우 (Crexian) 포트폴리오</title>
+  <meta name="description" content="게임을 3만 시간 플레이하고, 이제는 직접 만드는 손영우(Crexian)의 게임, 3D, 콘텐츠 포트폴리오.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=4.0.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=4.1.0">
 </head>
 <body>
   <a class="skip" href="#work">본문으로 건너뛰기</a>
 
-  <header class="site-header">
-    <a class="logo" href="./" aria-label="홈">CREXIAN<span>.</span></a>
+  <header class="pegbar">
+    <a class="logo" href="./">Crexian</a>
+    <div class="pegs" aria-hidden="true"><i></i><i class="round"></i><i></i></div>
     <nav class="nav" aria-label="주 메뉴">
       <a href="#work">작업</a>
       <a href="#about">소개</a>
@@ -23,89 +24,90 @@
   </header>
 
   <main>
-    <!-- 첫 화면 -->
     <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow">게임 · 3D · 콘텐츠</p>
-        <h1>직접 플레이해 보고,<br>직접 만들어 봅니다.</h1>
+      <div class="field">
+        <span class="note note-name" aria-hidden="true">= Crexian</span>
+        <h1 class="onion" data-text="손영우">손영우</h1>
+        <p class="hero-line">게임을 3만 시간 플레이했고,<br>이제는 직접 만듭니다.</p>
         <p class="lead">
-          손영우(Crexian)입니다. 15년 넘게 게임을 플레이해 온 감각으로
-          유니티·언리얼 게임 개발, 3D 캐릭터, 콘텐츠 기획을 오가며 작업합니다.
+          유니티와 언리얼로 게임을 만들고, 3D 캐릭터와 콘텐츠를 기획합니다.
+          분야 시트에서 한 줄을 고르면 그 작업만 모아 보여 드려요.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#work" data-sk="impact" data-sfx="쾅!">작업 보기</a>
+        <div class="actions">
+          <a class="btn btn-ink" href="#work" data-sk="impact" data-sfx="쾅!">작업 보기</a>
           <a class="btn" href="#contact" data-sk="smoke" data-sfx="펑">연락하기</a>
         </div>
+        <span class="note note-hint" aria-hidden="true">버튼 눌러 보세요 ↙</span>
       </div>
-      <a class="featured card" data-featured data-sk="impact" data-sfx="두둥!" href="#">
-        <!-- js/main.js가 대표작(featured)으로 채웁니다 -->
-      </a>
+
+      <aside class="timesheet" aria-label="분야별 작업 수">
+        <table>
+          <thead><tr><th scope="col">분야</th><th scope="col">작업</th></tr></thead>
+          <tbody data-sheet></tbody>
+        </table>
+        <p class="sheet-foot">시트 한 줄을 누르면 아래 목록이 걸러져요</p>
+      </aside>
     </section>
 
-    <!-- 작업물 -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="section-head">
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-head">
         <h2 id="work-title">작업</h2>
         <div class="tabs" role="tablist" aria-label="분야 필터" data-tabs></div>
       </div>
-      <div class="grid" data-grid></div>
+      <div class="cuts" data-grid></div>
     </section>
 
-    <!-- 소개 -->
-    <section class="section about" id="about" aria-labelledby="about-title">
+    <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">소개</h2>
-      <div class="about-grid">
+      <div class="about-cols">
         <div class="about-text">
-          <p>
-            MMORPG, 전술 FPS, 대전략, 서브컬처 수집형 게임까지 장르를 가리지 않고
-            깊게 파고들었습니다. 좋아하는 마음에서 출발해, 이제는 그 재미를 직접 설계하고
-            만드는 쪽으로 넘어가고 있습니다.
+          <p class="about-lead">
+            좋아해서 오래 플레이한 게임들이 지금 만드는 것의 재료가 됐습니다.
+            어떤 장면에서 손이 떨리고, 어떤 UI에서 답답한지 몸으로 먼저 알고 있어요.
           </p>
-          <ul class="stats">
-            <li><strong>15년+</strong><span>게임 플레이</span></li>
-            <li><strong>30,000h+</strong><span>누적 플레이타임</span></li>
-            <li><strong>10년+</strong><span>서브컬처 · 버추얼</span></li>
-          </ul>
+          <table class="playlog">
+            <caption>플레이 기록</caption>
+            <thead><tr><th scope="col">장르</th><th scope="col">오래 붙잡은 게임</th></tr></thead>
+            <tbody>
+              <tr><td>전술 슈팅</td><td>아르마, 레인보우 식스 시즈</td></tr>
+              <tr><td>대전략</td><td>Hearts of Iron IV, 스텔라리스</td></tr>
+              <tr><td>자동화</td><td>팩토리오, 새티스팩토리</td></tr>
+              <tr><td>밀리터리 시뮬</td><td>워썬더</td></tr>
+              <tr><td>MMORPG, 서브컬처</td><td>장르 가리지 않고 여럿</td></tr>
+            </tbody>
+          </table>
+          <p class="note note-inline" aria-hidden="true">누적 30,000시간 넘게, 15년째</p>
         </div>
+
         <div class="tools">
-          <div class="tool-group">
-            <h3>게임 · 3D</h3>
-            <ul class="chips"><li>Unity</li><li>Unreal Engine 5</li><li>Blender</li><li>C#</li></ul>
-          </div>
-          <div class="tool-group">
-            <h3>AI</h3>
-            <ul class="chips"><li>ComfyUI</li><li>Stable Diffusion</li><li>Midjourney</li><li>ChatGPT · Claude</li></ul>
-          </div>
-          <div class="tool-group">
-            <h3>디자인 · 영상</h3>
-            <ul class="chips"><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li></ul>
-          </div>
-          <div class="tool-group">
-            <h3>협업</h3>
-            <ul class="chips"><li>Notion</li><li>Discord</li><li>Slack</li><li>Git</li></ul>
-          </div>
+          <h3>쓰는 도구</h3>
+          <dl>
+            <div><dt>게임과 3D</dt><dd>Unity, Unreal Engine 5, Blender, C#</dd></div>
+            <div><dt>AI</dt><dd>ComfyUI, Stable Diffusion, Midjourney, ChatGPT, Claude</dd></div>
+            <div><dt>디자인과 영상</dt><dd>Photoshop, Illustrator, Premiere Pro</dd></div>
+            <div><dt>협업</dt><dd>Notion, Discord, Slack, Git</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- 연락 -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">함께 만들어요</h2>
-      <p class="lead">채용, 협업 문의 모두 환영합니다.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:duddn515@naver.com" data-sk="splash" data-sfx="슝!">duddn515@naver.com</a>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">다음 작업을 같이 만들어요</h2>
+      <p>채용과 협업 문의 모두 메일로 받습니다.</p>
+      <div class="actions">
+        <a class="btn btn-ink btn-big" href="mailto:duddn515@naver.com" data-sk="splash" data-sfx="슝!">duddn515@naver.com</a>
         <a class="btn" href="#" data-sk="slash" data-sfx="챙!" aria-disabled="true" title="이력서 PDF를 올리면 연결됩니다">이력서 (준비 중)</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 손영우 · Crexian</p>
-    <a href="#" data-sk data-top>맨 위로 ↑</a>
+    <p>© 2026 손영우</p>
+    <a href="#" data-sk data-top>맨 위로</a>
   </footer>
 
-  <script src="js/projects.js?v=4.0.0"></script>
-  <script src="js/sakuga.js?v=4.0.0"></script>
-  <script src="js/main.js?v=4.0.0"></script>
+  <script src="js/projects.js?v=4.1.0"></script>
+  <script src="js/sakuga.js?v=4.1.0"></script>
+  <script src="js/main.js?v=4.1.0"></script>
 </body>
 </html>
