@@ -275,7 +275,7 @@
       ink: css("--sk-ink", "#14161c"),
       accent: css("--sk-accent", "#ff4d2e"),
       paper: css("--sk-paper", "#ffffff"),
-      font: css("--sk-font", "'Black Han Sans', sans-serif"),
+      font: css("--sk-font", "Jalnan, sans-serif"),
     };
   }
 

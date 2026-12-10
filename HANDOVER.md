@@ -25,10 +25,11 @@ play/             (예정) 유니티 WebGL 빌드 폴더
 - **작업 추가/수정:** `js/projects.js`만 고치면 목록, 비행 링, 상세 페이지에 모두 반영됩니다. `draft: true`를 지우면 "작업 중" 표시가 사라집니다.
 - **분야 링크:** `?track=game`, `?track=3d`, `?track=content`를 붙여 보내면 목록이 그 분야로 걸러집니다.
 - **유니티 WebGL 넣기:** 빌드 폴더를 `play/게임이름/`에 넣고, 해당 작업에 `play: "play/게임이름/index.html"`을 적습니다. Player Settings에서 Decompression Fallback을 켜고 빌드하세요.
+- **글꼴:** 제목은 여기어때 잘난체(assets/fonts에 포함), 본문은 G마켓 산스. css/fonts.css에서 관리합니다.
 - **버튼 이펙트:** 버튼이나 링크에 `data-sk="impact|slash|smoke|splash"`와 `data-sfx="쾅!"`을 붙이면 됩니다.
 
 ## 지킬 것
 
-- CSS나 JS를 고치면 HTML의 `?v=5.0.x` 숫자를 올려 캐시 문제를 막습니다.
+- CSS나 JS를 고치면 HTML의 `?v=5.1.x` 숫자를 올려 캐시 문제를 막습니다.
 - 사용자가 '동작 줄이기'를 켜면 비행은 멈춘 한 장면으로, 이펙트는 꺼지도록 유지합니다.
 - 비행 화면은 재미 요소이고, 작업 목록만 봐도 모든 정보를 얻을 수 있어야 합니다.

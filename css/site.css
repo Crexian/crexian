@@ -1,5 +1,5 @@
 /* =========================================================
-   v5 — 애니 하늘 + 직접 조종하는 첫 화면
+   v5.1 — 애니 하늘 + 직접 조종하는 첫 화면
    색과 글꼴은 :root에서만 바꾸면 됩니다 (sky.js도 여기 색을 읽어요)
    ========================================================= */
 :root {
@@ -15,13 +15,13 @@
   --c-3d: #2f6fdb;
   --c-content: #1f9d68;
 
-  --sans: "Pretendard Variable", Pretendard, -apple-system, "Noto Sans KR", sans-serif;
-  --display: "Black Han Sans", "Pretendard Variable", sans-serif;
+  --sans: "GmarketSans", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --display: "Jalnan", "GmarketSans", sans-serif;
 
   --sk-ink: var(--ink);
   --sk-accent: var(--signal);
   --sk-paper: #ffffff;
-  --sk-font: "Black Han Sans", sans-serif;
+  --sk-font: "Jalnan", sans-serif;
 }
 [data-track="game"] { --tc: var(--c-game); }
 [data-track="3d"] { --tc: var(--c-3d); }
@@ -30,7 +30,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 400 17px/1.7 var(--sans); color: var(--ink); background: var(--paper); word-break: keep-all; }
+body { margin: 0; font: 500 17px/1.75 var(--sans); color: var(--ink); background: var(--paper); word-break: keep-all; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
@@ -192,7 +192,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 44px); }
 .about-lead { grid-column: 1 / -1; font-size: clamp(21px, 2.6vw, 30px); font-weight: 700; line-height: 1.55; letter-spacing: -0.02em; max-width: 30em; }
 .logbook h3 { font-size: 15px; font-weight: 800; padding-bottom: 10px; border-bottom: 2.5px solid var(--ink); }
 .logbook ul { list-style: none; margin: 0; padding: 0; }
-.logbook li { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; padding: 13px 0; border-bottom: 1.5px solid rgba(27, 35, 48, .18); font-size: 16px; }
+.logbook li { display: grid; grid-template-columns: 10.5em 1fr; gap: 12px; padding: 13px 0; border-bottom: 1.5px solid rgba(27, 35, 48, .18); font-size: 16px; }
 .logbook b { font-weight: 800; }
 .gauges { grid-column: 1 / -1; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .gauges li { padding: 18px 20px; background: var(--sheet); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); }

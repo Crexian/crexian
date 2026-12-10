@@ -178,7 +178,7 @@
 
   function ringLabel(g) {
     const text = g.p.title;
-    ctx.font = "700 14px 'Pretendard Variable', Pretendard, sans-serif";
+    ctx.font = "700 14px GmarketSans, sans-serif";
     const w = ctx.measureText(text).width + 22;
     const x = g.x - w / 2, y = g.y + g.r + 14;
     ctx.globalAlpha = g.hit ? 0.45 : 1;
