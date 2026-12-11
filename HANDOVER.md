@@ -33,3 +33,11 @@ play/             (예정) 유니티 WebGL 빌드 폴더
 - CSS나 JS를 고치면 HTML의 `?v=5.1.x` 숫자를 올려 캐시 문제를 막습니다.
 - 사용자가 '동작 줄이기'를 켜면 비행은 멈춘 한 장면으로, 이펙트는 꺼지도록 유지합니다.
 - 비행 화면은 재미 요소이고, 작업 목록만 봐도 모든 정보를 얻을 수 있어야 합니다.
+
+## 유니티 웹 빌드 (지붕 위 거대한 알 구출 대작전)
+
+- 원본 프로젝트: `D:\AE\super1`, 빌드 위치: `D:\AE\super1\WebBuild`
+- 사이트에는 `play/roof-egg-rescue/`에 `Build/` 폴더만 복사하고, `index.html`은 사이트용(하늘색 로딩 화면, 화면 꽉 채움, 우클릭 메뉴 막기)을 씁니다. 빌드를 새로 하면 `Build/` 안의 파일 4개만 바꾸면 됩니다.
+- 빌드 설정: Web, Minimal 템플릿, Brotli + Decompression Fallback, Development Build 끔
+- 한글 글꼴: `Assets/Resources/Fonts/Jua-Regular.ttf`가 있어야 웹에서 한글이 보입니다.
+- GitHub 파일 한도는 100MB. 지금 `WebBuild.data.unityweb`가 약 62MB입니다.

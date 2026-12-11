@@ -120,6 +120,13 @@
         play.querySelector("button").addEventListener("click", () => {
           setTimeout(() => {
             play.innerHTML = `<iframe src="${esc(play.dataset.play)}" title="${esc(p.title)} 플레이" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>`;
+            const frame = play.querySelector("iframe");
+            frame.focus();
+            const tools = document.createElement("p");
+            tools.className = "play-tools";
+            tools.innerHTML = `<button class="btn btn-ghost" type="button" data-sk="impact">전체 화면으로 하기</button><span>게임 화면을 한 번 클릭해야 키보드가 먹어요. 우클릭 드래그로 시점 회전, 휠로 줌.</span>`;
+            play.after(tools);
+            tools.querySelector("button").addEventListener("click", () => frame.requestFullscreen?.());
           }, 350);
         });
       }

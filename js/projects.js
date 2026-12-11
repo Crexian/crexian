@@ -25,8 +25,7 @@ window.PROJECTS = [
     period: "2026",
     cover: "assets/img/roofegg-cover.webp",
     featured: true,
-    // 웹 빌드를 play/roof-egg-rescue/에 넣으면 아래 주석을 풀어 주세요
-    // play: "play/roof-egg-rescue/index.html",
+    play: "play/roof-egg-rescue/index.html",
     gallery: [
       "assets/img/roofegg-hud.webp",
       "assets/img/roofegg-clear.webp",
