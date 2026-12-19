@@ -148,17 +148,27 @@
 
   /* ---------- 그리기 ---------- */
   function drawCloud(c) {
-    // 셀 애니메이션처럼: 먼저 크게 잉크로 칠하고, 그 위에 흰색 → 외곽선만 남음
+    // 모던 반투명 구름: 두꺼운 외곽선 대신 부드러운 하이라이트와 입체 그림자
     ctx.save();
     ctx.translate(c.x, c.y);
-    ctx.fillStyle = C.ink;
-    c.puffs.forEach((p) => { ctx.beginPath(); ctx.arc(p.dx, p.dy, p.r + 2.5, 0, 7); ctx.fill(); });
-    ctx.fillStyle = c.layer === 0 ? "rgba(255,255,255,0.92)" : C.white;
-    c.puffs.forEach((p) => { ctx.beginPath(); ctx.arc(p.dx, p.dy, p.r, 0, 7); ctx.fill(); });
-    // 그림자 한 단
-    ctx.fillStyle = "rgba(120,170,220,0.28)";
+    const alpha = [0.58, 0.78, 0.88][c.layer];
+    ctx.shadowColor = "rgba(18, 76, 140, 0.14)";
+    ctx.shadowBlur = [14, 22, 30][c.layer];
+    ctx.shadowOffsetY = [6, 10, 12][c.layer];
+    ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
     ctx.beginPath();
-    c.puffs.forEach((p) => { ctx.moveTo(p.dx + p.r, p.dy + p.r * 0.35); ctx.arc(p.dx, p.dy + p.r * 0.35, p.r * 0.75, 0, Math.PI); });
+    c.puffs.forEach((p) => {
+      ctx.moveTo(p.dx + p.r, p.dy);
+      ctx.arc(p.dx, p.dy, p.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.fillStyle = `rgba(176, 214, 252, ${alpha * 0.28})`;
+    ctx.beginPath();
+    c.puffs.forEach((p) => {
+      ctx.moveTo(p.dx + p.r * 0.78, p.dy + p.r * 0.32);
+      ctx.arc(p.dx, p.dy + p.r * 0.32, p.r * 0.78, 0, Math.PI);
+    });
     ctx.fill();
     ctx.restore();
   }
@@ -171,25 +181,36 @@
     if (front) ctx.ellipse(0, 0, rx, ry, 0, Math.PI / 2, Math.PI * 1.5);
     else ctx.ellipse(0, 0, rx, ry, 0, -Math.PI / 2, Math.PI / 2);
     ctx.lineCap = "round";
-    ctx.lineWidth = 15; ctx.strokeStyle = C.ink; ctx.stroke();
-    ctx.lineWidth = 9; ctx.strokeStyle = g.hit ? C.white : C.signal; ctx.stroke();
+    ctx.shadowColor = g.hit ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 114, 20, 0.36)";
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = 11;
+    ctx.strokeStyle = g.hit ? "rgba(255, 255, 255, 0.75)" : C.signal;
+    ctx.stroke();
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = g.hit ? "rgba(255, 255, 255, 0.9)" : "rgba(255, 232, 204, 0.85)";
+    ctx.stroke();
     ctx.restore();
   }
 
   function ringLabel(g) {
     const text = g.p.title;
-    ctx.font = "700 14px GmarketSans, sans-serif";
-    const w = ctx.measureText(text).width + 22;
+    ctx.font = "700 13px GmarketSans, sans-serif";
+    const w = ctx.measureText(text).width + 26;
+    const h = 30;
     const x = g.x - w / 2, y = g.y + g.r + 14;
-    ctx.globalAlpha = g.hit ? 0.45 : 1;
-    ctx.fillStyle = C.ink;
-    ctx.beginPath(); ctx.roundRect(x + 3, y + 3, w, 28, 6); ctx.fill();
-    ctx.fillStyle = C.white;
-    ctx.beginPath(); ctx.roundRect(x, y, w, 28, 6); ctx.fill();
-    ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.save();
+    ctx.globalAlpha = g.hit ? 0.5 : 1;
+    ctx.shadowColor = "rgba(15, 34, 60, 0.14)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 999); ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255, 255, 255, 0.9)"; ctx.stroke();
     ctx.fillStyle = C.ink; ctx.textBaseline = "middle"; ctx.textAlign = "center";
-    ctx.fillText(text, g.x, y + 14.5);
-    ctx.globalAlpha = 1;
+    ctx.fillText(text, g.x, y + h / 2 + 0.5);
+    ctx.restore();
   }
 
   function drawPlane() {
@@ -199,6 +220,9 @@
     const bank = Math.max(-1, Math.min(1, plane.turn / TURN));
     ctx.scale(1.15, 1 - Math.abs(bank) * 0.35);
     ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(13, 48, 92, 0.24)";
+    ctx.shadowBlur = 16;
+    ctx.shadowOffsetY = 6;
     // 동체 + 날개 (위에서 본 제트기 실루엣)
     ctx.beginPath();
     ctx.moveTo(34, 0);
@@ -208,11 +232,12 @@
     ctx.lineTo(-30, 3); ctx.lineTo(-33, 14); ctx.lineTo(-28, 14); ctx.lineTo(-22, 5);
     ctx.lineTo(-10, 6); ctx.lineTo(-14, 26); ctx.lineTo(-6, 26); ctx.lineTo(2, 6);
     ctx.lineTo(16, 5); ctx.closePath();
-    ctx.fillStyle = C.white; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = C.ink; ctx.stroke();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.96)"; ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 1.6; ctx.strokeStyle = "rgba(21, 31, 46, 0.42)"; ctx.stroke();
     // 캐노피와 포인트 줄
     ctx.fillStyle = C.signal;
-    ctx.beginPath(); ctx.ellipse(16, 0, 7, 3, 0, 0, 7); ctx.fill(); ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(16, 0, 7, 3, 0, 0, 7); ctx.fill();
     ctx.fillRect(-12, -22, 4, 14); ctx.fillRect(-12, 8, 4, 14);
     ctx.restore();
   }
@@ -220,18 +245,21 @@
   function drawReticle(now) {
     const idle = now - lastInput > 3000;
     ctx.save();
-    ctx.globalAlpha = idle ? 0.35 : 0.9;
-    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(aim.x, aim.y, 14, 0, 7); ctx.stroke();
+    ctx.globalAlpha = idle ? 0.25 : 0.72;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.95)"; ctx.lineWidth = 1.75;
+    ctx.beginPath(); ctx.arc(aim.x, aim.y, 15, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "rgba(21, 31, 46, 0.35)"; ctx.lineWidth = 1.25;
+    ctx.beginPath(); ctx.arc(aim.x, aim.y, 16.5, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.95)"; ctx.lineWidth = 1.75;
     ctx.beginPath();
-    ctx.moveTo(aim.x - 22, aim.y); ctx.lineTo(aim.x - 8, aim.y);
-    ctx.moveTo(aim.x + 8, aim.y); ctx.lineTo(aim.x + 22, aim.y);
-    ctx.moveTo(aim.x, aim.y - 22); ctx.lineTo(aim.x, aim.y - 8);
-    ctx.moveTo(aim.x, aim.y + 8); ctx.lineTo(aim.x, aim.y + 22);
+    ctx.moveTo(aim.x - 22, aim.y); ctx.lineTo(aim.x - 9, aim.y);
+    ctx.moveTo(aim.x + 9, aim.y); ctx.lineTo(aim.x + 22, aim.y);
+    ctx.moveTo(aim.x, aim.y - 22); ctx.lineTo(aim.x, aim.y - 9);
+    ctx.moveTo(aim.x, aim.y + 9); ctx.lineTo(aim.x, aim.y + 22);
     ctx.stroke();
     // 기수 방향 표시
     const nx = plane.x + Math.cos(plane.a) * 90, ny = plane.y + Math.sin(plane.a) * 90;
-    ctx.beginPath(); ctx.arc(nx, ny, 4, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.beginPath(); ctx.arc(nx, ny, 3.5, 0, 7); ctx.fillStyle = "rgba(255, 255, 255, 0.9)"; ctx.fill();
     ctx.restore();
   }
 
